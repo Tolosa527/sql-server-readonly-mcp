@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "sql-query": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e", "DB_TYPE=mssql",
+        "-e", "DB_HOST=host.docker.internal",
+        "-e", "DB_PORT=1433",
+        "-e", "DB_USER=sa",
+        "-e", "DB_PASSWORD=YourPassword",
+        "-e", "DB_NAME=YourDatabase",
+        "-e", "DB_ENCRYPT=false",
+        "mcp-sql-query-server"
+      ]
+    }
+  }
+}

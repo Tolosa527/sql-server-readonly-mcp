@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mcp-sql-server:
+    build: .
+    container_name: mcp-sql-query-server
+    environment:
+      DB_TYPE: ${DB_TYPE:-mssql}
+      DB_HOST: ${DB_HOST:-host.docker.internal}
+      DB_PORT: ${DB_PORT:-1433}
+      DB_USER: ${DB_USER:-sa}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-master}
+      DB_ENCRYPT: ${DB_ENCRYPT:-false}
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    networks:
+      - default
